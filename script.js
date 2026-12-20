@@ -10,19 +10,29 @@ const stopButton = document.getElementById("stop-camera");
 
 let cameraStream = null;
 
-// Start phone camera
-startButton.addEventListener("click", async () => {
+// Open selected phone camera
+async function openCamera(facingMode) {
   try {
-    message.textContent = "REQUESTING CAMERA PERMISSION...";
+    message.textContent = "CONNECTING CAMERA...";
 
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: true,
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+
+    const newStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: facingMode } },
       audio: false
     });
 
+    cameraStream = newStream;
     video.srcObject = cameraStream;
 
-    message.textContent = "CAMERA CONNECTED";
+    message.textContent =
+      facingMode === "environment"
+        ? "REAR CAMERA CONNECTED"
+        : "FRONT CAMERA CONNECTED";
+
     startButton.disabled = true;
     stopButton.disabled = false;
 
@@ -30,9 +40,14 @@ startButton.addEventListener("click", async () => {
     message.textContent = "CAMERA ERROR: " + error.message;
     console.error("Camera error:", error);
   }
+}
+
+// Start with rear camera
+startButton.addEventListener("click", () => {
+  openCamera("environment");
 });
 
-// Stop phone camera
+// Stop camera
 stopButton.addEventListener("click", () => {
   if (cameraStream) {
     cameraStream.getTracks().forEach(track => track.stop());
@@ -46,15 +61,25 @@ stopButton.addEventListener("click", () => {
   stopButton.disabled = true;
 });
 
-// Camera selection buttons
-const cameraButtons = document.querySelectorAll(
+// Camera 1: Rear camera
+document.querySelectorAll(
   "#studio button:not(#start-camera):not(#stop-camera)"
-);
+)[0].addEventListener("click", () => {
+  openCamera("environment");
+});
 
-cameraButtons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    message.textContent = "CAMERA " + (index + 1) + " SELECTED";
-  });
+// Camera 2: Front camera
+document.querySelectorAll(
+  "#studio button:not(#start-camera):not(#stop-camera)"
+)[1].addEventListener("click", () => {
+  openCamera("user");
+});
+
+// Camera 3: Reserved for another camera input
+document.querySelectorAll(
+  "#studio button:not(#start-camera):not(#stop-camera)"
+)[2].addEventListener("click", () => {
+  message.textContent = "ADDITIONAL CAMERA NOT CONFIGURED";
 });
 
 // Studio status
