@@ -124,3 +124,32 @@ footer {
     padding: 18px;
   }
 }
+/* Professional Camera Monitor */
+
+.preview {
+  position: relative;
+  flex-direction: column;
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #050505;
+  border: 2px solid #657da8;
+  border-radius: 10px;
+}
+
+.preview video {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  background: #000000;
+}
+
+#camera-message {
+  padding: 10px;
+  color: #8df0b2;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
