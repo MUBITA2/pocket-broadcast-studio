@@ -1,155 +1,193 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: #ffffff;
-  line-height: 1.6;
-}
-
-.header {
-  text-align: center;
-  padding: 35px 15px;
-  background: linear-gradient(135deg, #171044, #123b63);
-}
-
-.header h1 {
-  color: #bca2ff;
-  font-size: 28px;
-}
-
-.navigation {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 18px;
-  background: #151b30;
-}
-
-.navigation a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.navigation a:hover {
-  color: #bca2ff;
-}
-
-.section {
-  margin: 25px auto;
-  padding: 25px;
-  width: 90%;
-  max-width: 1100px;
-  background: #171e34;
-  border: 1px solid #303c5c;
-  border-radius: 12px;
-}
-
-.section h2 {
-  color: #bca2ff;
-  margin-bottom: 12px;
-}
-
-.status {
-  margin-top: 20px;
-  padding: 15px;
-  background: #263b31;
-  color: #8df0b2;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.preview {
-  min-height: 220px;
-  background: #05070d;
-  border: 2px solid #596887;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 20px 0;
-  color: #bca2ff;
-}
-
-button {
-  padding: 12px 20px;
-  margin: 5px;
-  border: none;
-  border-radius: 7px;
-  background: #7352c7;
-  color: white;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.equipment-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.equipment-grid div {
-  background: #242e4a;
-  padding: 22px 12px;
-  border-radius: 8px;
-  text-align: center;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aab3ca;
-}
-
-@media (max-width: 600px) {
-  .header h1 {
-    font-size: 21px;
-  }
-
-  .navigation {
-    gap: 12px;
-  }
-
-  .section {
-    width: 94%;
-    padding: 18px;
-  }
-}
-/* Professional Camera Monitor */
-
-.preview {
-  position: relative;
-  flex-direction: column;
-  width: 100%;
-  min-height: 300px;
-  overflow: hidden;
-  background: #050505;
-  border: 2px solid #657da8;
-  border-radius: 10px;
-}
-
-.preview video {
-  display: block;
-  width: 100%;
-  max-height: 450px;
-  object-fit: contain;
-  background: #000000;
-}
-
-#camera-message {
-  padding: 10px;
-  color: #8df0b2;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-align: center;
-}
+‎* {
+‎  margin: 0;
+‎  padding: 0;
+‎  box-sizing: border-box;
+‎}
+‎
+‎body {
+‎  font-family: Arial, sans-serif;
+‎  background: #0b1020;
+‎  color: #ffffff;
+‎  line-height: 1.6;
+‎}
+‎
+‎.header {
+‎  text-align: center;
+‎  padding: 35px 15px;
+‎  background: linear-gradient(135deg, #171044, #123b63);
+‎}
+‎
+‎.header h1 {
+‎  color: #bca2ff;
+‎  font-size: 28px;
+‎}
+‎
+‎.navigation {
+‎  display: flex;
+‎  justify-content: center;
+‎  flex-wrap: wrap;
+‎  gap: 20px;
+‎  padding: 18px;
+‎  background: #151b30;
+‎}
+‎
+‎.navigation a {
+‎  color: #ffffff;
+‎  text-decoration: none;
+‎}
+‎
+‎.navigation a:hover {
+‎  color: #bca2ff;
+‎}
+‎
+‎.section {
+‎  margin: 25px auto;
+‎  padding: 25px;
+‎  width: 90%;
+‎  max-width: 1100px;
+‎  background: #171e34;
+‎  border: 1px solid #303c5c;
+‎  border-radius: 12px;
+‎}
+‎
+‎.section h2 {
+‎  color: #bca2ff;
+‎  margin-bottom: 12px;
+‎}
+‎
+‎.status {
+‎  margin-top: 20px;
+‎  padding: 15px;
+‎  background: #263b31;
+‎  color: #8df0b2;
+‎  border-radius: 8px;
+‎  text-align: center;
+‎}
+‎
+‎.preview {
+‎  min-height: 220px;
+‎  background: #05070d;
+‎  border: 2px solid #596887;
+‎  display: flex;
+‎  align-items: center;
+‎  justify-content: center;
+‎  margin: 20px 0;
+‎  color: #bca2ff;
+‎}
+‎
+‎button {
+‎  padding: 12px 20px;
+‎  margin: 5px;
+‎  border: none;
+‎  border-radius: 7px;
+‎  background: #7352c7;
+‎  color: white;
+‎  cursor: pointer;
+‎}
+‎
+‎button:disabled {
+‎  opacity: 0.5;
+‎  cursor: not-allowed;
+‎}
+‎button:hover:not(:disabled) {
+‎  background: #9274e8;
+‎  transform: translateY(-2px);
+‎  transition: 0.2s ease;
+‎}
+‎
+‎button:active:not(:disabled) {
+‎  transform: translateY(0);
+‎}
+‎.equipment-grid {
+‎  display: grid;
+‎  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+‎  gap: 15px;
+‎  margin-top: 20px;
+‎}
+‎
+‎.equipment-grid div {
+‎  background: #242e4a;
+‎  padding: 22px 12px;
+‎  border-radius: 8px;
+‎  text-align: center;
+‎}
+‎
+‎footer {
+‎  text-align: center;
+‎  padding: 25px;
+‎  color: #aab3ca;
+‎}
+‎
+‎@media (max-width: 600px) {
+‎  .header h1 {
+‎    font-size: 21px;
+‎  }
+‎
+‎  .navigation {
+‎    gap: 12px;
+‎  }
+‎
+‎  .section {
+‎    width: 94%;
+‎    padding: 18px;
+‎  }
+‎}
+‎/* Professional Camera Monitor */
+‎
+‎.preview {
+‎  position: relative;
+‎  flex-direction: column;
+‎  width: 100%;
+‎  min-height: 300px;
+‎  overflow: hidden;
+‎  background: #050505;
+‎  border: 2px solid #657da8;
+‎  border-radius: 10px;
+‎}
+‎
+‎.preview video {
+‎  display: block;
+‎  width: 100%;
+‎  max-width: 100%;
+‎  height: auto;
+‎  max-height: 450px;
+‎  object-fit: contain;
+‎  background: #000000;
+‎}
+‎
+‎#camera-message {
+‎  padding: 10px;
+‎  color: #8df0b2;
+‎  font-size: 13px;
+‎  font-weight: bold;
+‎  letter-spacing: 1px;
+‎  text-align: center;
+‎}
+‎@media (min-width: 768px) {
+‎  .preview {
+‎    min-height: 400px;
+‎  }
+‎
+‎  .preview video {
+‎    max-height: 550px;
+‎  }
+‎
+‎  .section {
+‎    padding: 30px;
+‎  }
+‎}
+‎/* Camera Connection Status */
+‎
+‎.camera-status {
+‎  display: inline-block;
+‎  width: fit-content;
+‎  padding: 4px 10px;
+‎  background: #263b31;
+‎  color: #8df0b2 !important;
+‎  border: 1px solid #3d7956;
+‎  border-radius: 20px;
+‎  font-size: 11px !important;
+‎  font-weight: bold;
+‎  letter-spacing: 1px;
+‎}
+‎
