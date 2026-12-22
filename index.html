@@ -1,122 +1,183 @@
-‎<!DOCTYPE html>
-‎<html lang="en">
-‎<head>
-‎  <meta charset="UTF-8">
-‎  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-‎  <title>Pocket Broadcast Studio</title>
-‎  <link rel="stylesheet" href="/pocket-broadcast-studio/style.css?v=3">
-‎</head>
-‎<body>
-‎
-‎  <header class="header">
-‎    <h1>POCKET BROADCAST STUDIO</h1>
-‎    <p>Professional Television Broadcasting Centre</p>
-‎  </header>
-‎
-‎  <nav class="navigation">
-‎    <a href="#dashboard">Dashboard</a>
-‎    <a href="#studio">Studio</a>
-‎    <a href="#equipment">Equipment</a>
-‎    <a href="#broadcast">Broadcast</a>
-‎    <a href="#stations">TV Stations</a>
-‎  </nav>
-‎
-‎  <main>
-‎    <section id="dashboard" class="section">
-‎      <h2>Broadcast Control Centre</h2>
-‎      <p>Manage your television production and broadcasting operations.</p>
-‎      <div class="status">STANDBY — NOT BROADCASTING</div>
-‎    </section>
-‎
-‎    <section id="studio" class="section">
-‎      <h2>Production Studio</h2>
-‎      <div class="preview">
-‎  <video id="camera-preview" autoplay playsinline muted></video>
-‎  <p id="camera-message">CAMERA STANDBY</p>
-‎      </div>
-‎      <button type="button" id="start-camera">Start Camera</button>
-‎<button type="button" id="stop-camera" disabled>Stop Camera</button>
-‎      <button type="button" id="camera-1">Camera 1</button>
-‎<button type="button" id="camera-2">Camera 2</button>
-‎<button type="button" id="camera-3">Camera 3</button>
-‎<p id="active-camera">Selected input: None</p>
-‎      <div class="camera-connection-centre">
-‎        <h3>Universal Camera Connection Centre</h3>
-‎        <p>Manage available camera inputs for your production.</p>
-‎
-‎        <div class="camera-grid">
-‎          <div class="camera-slot">
-‎  <strong>Camera Input 1</strong>
-‎  <span>Built-in rear camera</span>
-‎  <span id="camera-1-status" class="camera-status">STANDBY</span>
-‎</div>
-‎       
-‎           
-‎          <div class="camera-slot">
-‎  <strong>Camera Input 2</strong>
-‎  <span>Built-in front camera</span>
-‎  <span id="camera-2-status" class="camera-status">STANDBY</span>
-‎</div>
-‎           
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 3</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 4</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 5</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 6</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 7</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎          <div class="camera-slot">
-‎            <strong>Camera Input 8</strong>
-‎            <span>External camera — not connected</span>
-‎          </div>
-‎        </div>
-‎      </div>
-‎
-‎    </section>
-‎
-‎    <section id="equipment" class="section">
-‎      <h2>Equipment Control</h2>
-‎      <div class="equipment-grid">
-‎        <div>Camera Control</div>
-‎        <div>Audio Mixer</div>
-‎        <div>Video Switcher</div>
-‎        <div>Graphics System</div>
-‎        <div>Streaming Encoder</div>
-‎        <div>Recording System</div>
-‎      </div>
-‎    </section>
-‎
-‎    <section id="broadcast" class="section">
-‎      <h2>Live Broadcasting</h2>
-‎      <p>Broadcast output is currently disabled.</p>
-‎      <button type="button" disabled>Start Broadcasting</button>
-‎    </section>
-‎
-‎    <section id="stations" class="section">
-‎      <h2>TV Station Connections</h2>
-‎      <p>No television stations connected yet.</p>
-‎      <button type="button" disabled>Add TV Station</button>
-‎    </section>
-‎  </main>
-‎
-‎  <footer>
-‎    <p>© 2026 Pocket Broadcast Studio</p>
-‎  </footer>
-‎
-‎  <script src="script.js"></script>
-‎</body>
-‎</html>
-‎
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Pocket Broadcast Hybrid Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="studio-container">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>POCKET BROADCAST</h2>
+        <p>HYBRID STUDIO</p>
+      </div>
+
+      <nav class="studio-navigation">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#production" class="nav-link">Production</a>
+        <a href="#cameras" class="nav-link">Camera Sources</a>
+        <a href="#audio" class="nav-link">Audio Mixer</a>
+        <a href="#graphics" class="nav-link">Graphics</a>
+        <a href="#broadcast" class="nav-link">Broadcast</a>
+        <a href="#recordings" class="nav-link">Recordings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Studio Version 1.0</p>
+        <span>System Standby</span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+
+      <header class="topbar">
+        <div>
+          <h1>Broadcast Control Centre</h1>
+          <p>Professional production and broadcasting environment</p>
+        </div>
+        <div class="system-status">SYSTEM READY</div>
+      </header>
+
+      <section id="overview" class="dashboard-section">
+        <h2>Studio Overview</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Camera Inputs</span>
+            <strong>0 Active</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Audio Channels</span>
+            <strong>Standby</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Broadcast Output</span>
+            <strong>Offline</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Recording</span>
+            <strong>Inactive</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="production" class="dashboard-section">
+        <h2>Live Production Switcher</h2>
+
+        <div class="monitor-grid">
+
+          <div class="monitor-card">
+            <div class="monitor-heading">
+              <span>PROGRAM OUTPUT</span>
+              <span class="live-indicator">PROGRAM</span>
+            </div>
+
+            <div class="program-screen">
+              <p>NOTHING IS CURRENTLY ON AIR</p>
+            </div>
+          </div>
+
+          <div class="monitor-card">
+            <div class="monitor-heading">
+              <span>PREVIEW MONITOR</span>
+              <span>PREVIEW</span>
+            </div>
+
+            <div class="preview-screen">
+              <p>SELECT A SOURCE TO PREVIEW</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="switcher-controls">
+          <button type="button" id="take-button">
+            TAKE
+          </button>
+
+          <button type="button" id="transition-button">
+            TRANSITION
+          </button>
+        </div>
+
+        <p id="switcher-message">Switcher ready</p>
+      </section>
+
+      <section id="cameras" class="dashboard-section">
+        <h2>Camera Sources</h2>
+
+        <div class="equipment-grid">
+          <div class="equipment-card">
+            <h3>Camera 1</h3>
+            <p>Built-in camera input</p>
+            <span>Standby</span>
+          </div>
+
+          <div class="equipment-card">
+            <h3>Camera 2</h3>
+            <p>Secondary camera input</p>
+            <span>Standby</span>
+          </div>
+
+          <div class="equipment-card">
+            <h3>Camera 3</h3>
+            <p>External camera input</p>
+            <span>Not connected</span>
+          </div>
+
+          <div class="equipment-card">
+            <h3>Camera 4</h3>
+            <p>External camera input</p>
+            <span>Not connected</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="audio" class="dashboard-section">
+        <h2>Audio Mixer</h2>
+        <div class="placeholder-panel">
+          Audio mixing system is awaiting configuration.
+        </div>
+      </section>
+
+      <section id="graphics" class="dashboard-section">
+        <h2>Graphics Control</h2>
+        <div class="placeholder-panel">
+          Graphics and titles system is awaiting configuration.
+        </div>
+      </section>
+
+      <section id="broadcast" class="dashboard-section">
+        <h2>Broadcast Management</h2>
+        <div class="placeholder-panel">
+          Broadcast output is currently offline.
+        </div>
+      </section>
+
+      <section id="recordings" class="dashboard-section">
+        <h2>Recording Centre</h2>
+        <div class="placeholder-panel">
+          No active recordings.
+        </div>
+      </section>
+
+      <footer class="studio-footer">
+        <p>© 2026 Pocket Broadcast Hybrid Studio</p>
+        <p>Production Environment — Version 1.0</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
